@@ -15,7 +15,7 @@ def test_handle_missing_values_ffill_dropna_logic():
     
     cleaned_df = handle_missing_values(df)
     
-    # Rows with any remaining NaNs are dropped, ensuring no bfill occurs
+    
     assert cleaned_df.isna().sum().sum() == 0
     assert len(cleaned_df) == 2
     assert cleaned_df['SPY'].iloc[0] == 100.0
