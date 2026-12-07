@@ -68,7 +68,7 @@ def rolling_var_backtest(
     var_forecasts = np.empty(n_oos, dtype=float)
     realized_losses = loss_values[window:]
 
-    # Strict causal slicing: window [i - window : i] ends at i - 1, strictly prior to date i
+    
     for idx, i in enumerate(range(window, n_total)):
         estimation_slice = loss_values[i - window : i]
         var_forecasts[idx] = var_fn(estimation_slice, confidence_level=confidence_level)
@@ -108,10 +108,10 @@ def kupiec_pof_test(
     expected_viol = n_obs * alpha
     observed_rate = n_viol / n_obs
 
-    # Log-likelihood under H0: p = alpha
+    
     ll_null = (n_obs - n_viol) * np.log(1.0 - alpha) + n_viol * np.log(alpha)
 
-    # Log-likelihood under H1: p = observed_rate (handling boundary cases n_viol = 0 or n_obs)
+    
     if n_viol == 0 or n_viol == n_obs:
         ll_alt = 0.0
     else:
