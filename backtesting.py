@@ -92,7 +92,7 @@ def kupiec_pof_test(
     significance_level: float = 0.05,
 ) -> dict[str, float | int | bool]:
     """
-    Performs Kupiec's (1995) Proportion of Failures (POF) unconditional coverage test.
+    Performs Kupiec's Proportion of Failures unconditional coverage test.
     Tests H0: E[I_t] = alpha = 1 - confidence_level under i.i.d. Bernoulli violations.
     """
     if not (0.0 < confidence_level < 1.0):
